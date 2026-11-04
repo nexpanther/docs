@@ -1,13 +1,34 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mint Starter Kit",
-  "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+  "name": "PayVessel",
+  "description": "PayVessel API documentation for virtual card API, virtual account API, BVN and NIN verification API, credit score API, payments, transfers, and wallets in Nigeria.",
+  "seo": {
+    "indexing": "navigable",
+    "metatags": {
+      "og:site_name": "PayVessel API Documentation",
+      "og:locale": "en_NG",
+      "twitter:card": "summary_large_image",
+      "twitter:site": "@payvessel",
+      "robots": "index, follow",
+      "googlebot": "index, follow",
+      "keywords": "PayVessel API, virtual card API, virtual account API, BVN verification API, NIN verification API, credit score API, identity verification API Nigeria, fintech API Nigeria, USD virtual card, Nigerian virtual account"
+    }
   },
-  "favicon": "/favicon.svg",
+  "search": {
+    "prompt": "Search virtual card API, BVN, NIN, credit score..."
+  },
+  "colors": {
+    "primary": "#ff6b00",
+    "light": "#ff8533",
+    "dark": "#cc5500"
+  },
+  "favicon": "/favicon.png",
+  "api": {
+    "playground": {
+      "display": "interactive"
+    }
+  },
   "navigation": {
     "tabs": [
       {
@@ -17,32 +38,154 @@
             "group": "Getting started",
             "pages": [
               "index",
+              "api-products",
               "quickstart",
-              "development"
+              "support"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Use cases",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "use-cases/fintechs",
+              "use-cases/banks-and-ofis",
+              "use-cases/travel-and-hospitality",
+              "use-cases/e-commerce",
+              "use-cases/remittance",
+              "use-cases/telecommunications"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "API Basics",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "api-basics/authentication",
+              "api-basics/environments"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Accept Payment",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "accept-payment/checkout",
+              "accept-payment/customer-reserved-account"
+            ]
+          },
+          {
+            "group": "Transfers",
+            "pages": [
+              "transfer-payout/get-bank-list",
+              "transfer-payout/validate-account",
+              "transfer-payout/single-transfers",
+              "transfer-payout/bulk-transfers",
+              "transfer-payout/transfer-status"
+            ]
+          },
+          {
+            "group": "Wallets",
+            "pages": [
+              "wallets/overview",
+              "wallets/wallet-balance",
+              "wallets/get-wallets"
+            ]
+          },
+          {
+            "group": "Virtual Accounts",
+            "pages": [
+              "virtual-accounts/create-virtual-account",
+              "virtual-accounts/get-virtual-account",
+              "virtual-accounts/update-virtual-account"
+            ]
+          },
+          {
+            "group": "Issuing",
+            "pages": [
+              "virtual-cards/overview",
+              "virtual-cards/webhooks",
+              "virtual-cards/create-customer-card",
+              "virtual-cards/get-card",
+              "virtual-cards/list-cards",
+              "virtual-cards/fund-card",
+              "virtual-cards/withdraw-card",
+              "virtual-cards/list-transactions",
+              "virtual-cards/mock-transaction",
+              "virtual-cards/freeze-card",
+              "virtual-cards/unfreeze-card",
+              "virtual-cards/terminate-card"
+            ]
+          },
+          {
+            "group": "Identity Verification",
+            "pages": [
+              "identity-verification/overview",
+              "identity-verification/basic-bvn-verification",
+              "identity-verification/enhanced-bvn-verification",
+              "identity-verification/basic-nin-verification",
+              "identity-verification/enhanced-nin-verification",
+              "identity-verification/drivers-license-verification",
+              "identity-verification/voters-card-verification",
+              "identity-verification/international-passport-verification",
+              "identity-verification/merchant-face",
+              "identity-verification/merchant-bank-account",
+              "identity-verification/blacklist-query",
+              "identity-verification/credit-score-query",
+              "identity-verification/loan-feature-query"
+            ]
+          },
+          {
+            "group": "Value Added Services",
+            "pages": [
+              {
+                "group": "Biller Reseller",
+                "pages": [
+                  "biller-reseller/overview",
+                  "biller-reseller/get-billers",
+                  "biller-reseller/get-biller-items",
+                  "biller-reseller/validate-account",
+                  "biller-reseller/create-order",
+                  "biller-reseller/get-order",
+                  "biller-reseller/verify-order"
+                ]
+              },
+              {
+                "group": "eSIM",
+                "pages": [
+                  "esim/overview",
+                  "esim/list-regions",
+                  "esim/list-packages",
+                  "esim/create-order",
+                  "esim/get-order"
+                ]
+              },
+              {
+                "group": "Gift Cards",
+                "pages": [
+                  "gift-cards/overview",
+                  "gift-cards/list-countries",
+                  "gift-cards/get-country",
+                  "gift-cards/list-operators",
+                  "gift-cards/list-products",
+                  "gift-cards/purchase",
+                  "gift-cards/get-order",
+                  "gift-cards/verify-order"
+                ]
+              },
+              {
+                "group": "Flight Booking",
+                "pages": [
+                  "flight/overview",
+                  "flight/airports",
+                  "flight/search-flights",
+                  "flight/create-quote",
+                  "flight/create-order",
+                  "flight/list-orders",
+                  "flight/get-order"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Webhook",
+            "pages": [
+              "api-reference/webhook/overview",
+              "api-reference/webhook/verifying-webhooks"
             ]
           }
         ]
@@ -51,72 +194,169 @@
         "tab": "API reference",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Getting Started",
             "pages": [
               "api-reference/introduction"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Transactions",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "api-reference/transactions/initialize-payment",
+              "api-reference/transactions/verify-payment"
+            ]
+          },
+          {
+            "group": "Virtual Accounts",
+            "pages": [
+              "api-reference/virtual-accounts/create-virtual-account",
+              "api-reference/virtual-accounts/get-virtual-account",
+              "api-reference/virtual-accounts/update-virtual-account"
+            ]
+          },
+          {
+            "group": "Issuing",
+            "pages": [
+              "api-reference/virtual-cards/create-customer-card",
+              "api-reference/virtual-cards/list-cards",
+              "api-reference/virtual-cards/get-card",
+              "api-reference/virtual-cards/fund-card",
+              "api-reference/virtual-cards/withdraw-card",
+              "api-reference/virtual-cards/list-transactions",
+              "api-reference/virtual-cards/mock-transaction",
+              "api-reference/virtual-cards/freeze-card",
+              "api-reference/virtual-cards/unfreeze-card",
+              "api-reference/virtual-cards/terminate-card"
+            ]
+          },
+          {
+            "group": "Transfer",
+            "pages": [
+              "api-reference/transfers/get-bank-list",
+              "api-reference/transfers/validate-account",
+              "api-reference/transfers/initiate-transfer",
+              "api-reference/transfers/bulk-transfer",
+              "api-reference/transfers/transfer-status"
+            ]
+          },
+          {
+            "group": "Wallets",
+            "pages": [
+              "api-reference/wallets/wallet-balance",
+              "api-reference/wallets/get-wallets"
+            ]
+          },
+          {
+            "group": "Identity Verification",
+            "pages": [
+              "api-reference/verification/basic-bvn-verification",
+              "api-reference/verification/enhanced-bvn-verification",
+              "api-reference/verification/basic-nin-verification",
+              "api-reference/verification/enhanced-nin-verification",
+              "api-reference/verification/drivers-license-verification",
+              "api-reference/verification/voters-card-verification",
+              "api-reference/verification/international-passport-verification",
+              "api-reference/verification/merchant-face",
+              "api-reference/verification/merchant-bank-account",
+              "api-reference/verification/blacklist-query",
+              "api-reference/verification/credit-score-query",
+              "api-reference/verification/loan-feature-query"
+            ]
+          },
+          {
+            "group": "Value Added Services",
+            "pages": [
+              {
+                "group": "Biller Reseller",
+                "pages": [
+                  "api-reference/biller-reseller/get-billers",
+                  "api-reference/biller-reseller/get-biller-items",
+                  "api-reference/biller-reseller/validate-account",
+                  "api-reference/biller-reseller/create-order",
+                  "api-reference/biller-reseller/get-order",
+                  "api-reference/biller-reseller/verify-order"
+                ]
+              },
+              {
+                "group": "eSIM",
+                "pages": [
+                  "api-reference/esim/list-regions",
+                  "api-reference/esim/list-packages",
+                  "api-reference/esim/create-order",
+                  "api-reference/esim/get-order"
+                ]
+              },
+              {
+                "group": "Gift Cards",
+                "pages": [
+                  "api-reference/gift-cards/list-countries",
+                  "api-reference/gift-cards/get-country",
+                  "api-reference/gift-cards/list-operators",
+                  "api-reference/gift-cards/list-products",
+                  "api-reference/gift-cards/purchase",
+                  "api-reference/gift-cards/get-order",
+                  "api-reference/gift-cards/verify-order"
+                ]
+              },
+              {
+                "group": "Flight Booking",
+                "pages": [
+                  "api-reference/flight/airports",
+                  "api-reference/flight/search",
+                  "api-reference/flight/create-quote",
+                  "api-reference/flight/create-order",
+                  "api-reference/flight/list-orders",
+                  "api-reference/flight/get-order"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Webhook",
+            "pages": [
+              "api-reference/webhook/overview",
+              "api-reference/webhook/verifying-webhooks"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
+    ]
   },
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "https://www.payvessel.com/payvessel-light-logo.png",
+    "dark": "https://www.payvessel.com/payvessel-light-logo.png"
   },
   "navbar": {
     "links": [
       {
         "label": "Support",
-        "href": "mailto:hi@mintlify.com"
+        "href": "mailto:support@payvessel.com"
       }
     ],
     "primary": {
       "type": "button",
       "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
+      "href": "https://app.payvessel.com"
     }
   },
   "contextual": {
     "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "facebook": "https://www.facebook.com/payvessel",
+      "x": "https://x.com/payvessel/",
+      "instagram": "https://www.instagram.com/payvessel/",
+      "linkedin": "https://www.linkedin.com/company/payvessel"
     }
   }
 }

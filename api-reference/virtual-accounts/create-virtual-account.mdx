@@ -1,0 +1,128 @@
+---
+title: "Create Virtual Account"
+description: "Virtual account API: create a STATIC or DYNAMIC Nigerian reserved bank account for customer collections."
+keywords: ["virtual account API", "create virtual account Nigeria", "reserved account API"]
+openapi: "api-reference/openapi.json POST /pms/api/external/request/customerReservedAccount/"
+---
+
+Create a reserved virtual bank account (STATIC or DYNAMIC). Authentication is covered in [Authentication](/api-basics/authentication).
+
+**Supported Banks:**
+- **PalmPay** (`999991`): Requires BVN/NIN for both STATIC and DYNAMIC accounts
+- **9Payment Service Bank** (`120001`): For STATIC accounts, KYC is optional (30k daily limit); for DYNAMIC accounts, no KYC required
+
+**Note on 9PSB Static Accounts:** When you create a 9PSB STATIC account without BVN/NIN, the account will have a 30,000 NGN daily receive limit. If your customer needs to receive more, they must upgrade the account by providing their BVN/NIN using the [Update Virtual Account](/api-reference/virtual-accounts/update-virtual-account) endpoint.
+
+**Example request body (STATIC with 9PSB - KYC Optional):**
+
+For a 9PSB STATIC account without KYC (30k daily limit):
+
+```json
+{
+  "email": "johndoe@gmail.com",
+  "name": "JOHN DOE",
+  "phoneNumber": "09012345672",
+  "bankcode": ["120001"],
+  "account_type": "STATIC",
+  "businessid": "061C074E2F91F944B93993B4"
+}
+```
+
+For a 9PSB or Palmpay STATIC account with KYC:
+
+```json
+{
+  "email": "johndoe@gmail.com",
+  "name": "JOHN DOE",
+  "phoneNumber": "09012345672",
+  "bankcode": ["999991", "120001"],
+  "account_type": "STATIC",
+  "businessid": "061C074E2F91F944B93993B4",
+  "bvn": "22345678901",
+  "nin": "12345678901"
+}
+```
+
+
+
+**Example request body (DYNAMIC):**
+
+Both 9PSB and Palmpay support DYNAMIC accounts without KYC:
+
+```json
+{
+  "email": "customer@example.com",
+  "name": "JANE DOE",
+  "phoneNumber": "08012345678",
+  "bankcode": ["999991"],
+  "account_type": "DYNAMIC",
+  "businessid": "061C074E2F91F944B93993B4"
+}
+```
+
+or
+
+```json
+{
+  "email": "customer@example.com",
+  "name": "JANE DOE",
+  "phoneNumber": "08012345678",
+  "bankcode": ["120001"],
+  "account_type": "DYNAMIC",
+  "businessid": "061C074E2F91F944B93993B4"
+}
+```
+
+**Example response for PalmPay (DYNAMIC):**
+
+```json
+{
+  "status": true,
+  "service": "CREATE_VIRTUAL_ACCOUNT",
+  "business": "061C074E2F91F944B93993B4",
+  "banks": {
+    "bankCode": "999991",
+    "bankName": "PalmPay",
+    "accountNumber": "8880314352",
+    "accountName": "Demo User",
+    "account_type": "DYNAMIC",
+    "expire_date": "2026-05-15T11:49:36.117753+01:00",
+    "trackingReference": "XOINFKVRO90311273BD8DZZ8"
+  }
+}
+```
+
+**Example response for 9Payment Service Bank (DYNAMIC):**
+
+```json
+{
+  "status": true,
+  "service": "CREATE_VIRTUAL_ACCOUNT",
+  "business": "061C074E2F91F944B93993B4",
+  "banks": {
+    "bankCode": "120001",
+    "bankName": "9Payment Service Bank",
+    "accountNumber": "5030200545",
+    "accountName": "Demo User",
+    "account_type": "DYNAMIC",
+    "expire_date": "2026-05-15T11:49:36.117753+01:00",
+    "trackingReference": "YOINFKVRO90311273BD8DZZ9"
+  }
+}
+```
+
+**cURL:**
+
+```bash
+curl -X POST "https://api.payvessel.com/pms/api/external/request/customerReservedAccount/" \
+  -H "api-key: YOUR_API_KEY" \
+  -H "api-secret: YOUR_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"johndoe@gmail.com","name":"JOHN DOE","phoneNumber":"09012345672","bankcode":["120001"],"account_type":"STATIC","businessid":"YOUR_BUSINESS_ID"}'
+```
+
+For concepts and when to use STATIC vs DYNAMIC, see the [Customer Reserved Account](/accept-payment/customer-reserved-account) guide.
+
+## Upgrading 9PSB Static Accounts
+
+When a customer's 9PSB static account (created without BVN/NIN) reaches its 30k daily limit, they must provide their BVN and NIN to remove the restriction. Use the [Update Virtual Account](/api-reference/virtual-accounts/update-virtual-account) endpoint to upgrade the account.

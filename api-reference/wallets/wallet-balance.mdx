@@ -1,0 +1,59 @@
+---
+title: "Wallet Balance"
+description: "Retrieve the current balance for a managed wallet"
+openapi: "GET /pms/api/external/request/wallet/balance/"
+---
+
+**Retrieve the current balance** for a managed wallet. Always verify the available balance before initiating transfers to avoid transaction failures.
+
+
+## Endpoint
+
+<Badge variant="success">**GET**</Badge> `/pms/api/external/request/wallet/balance/`
+
+
+## Response
+
+<ResponseField name="status" type="string">
+  Request status - `"success"` or `"error"`.
+</ResponseField>
+
+<ResponseField name="message" type="string">
+  Description of the result.
+</ResponseField>
+
+<ResponseField name="data" type="object">
+  <Expandable title="Data Object">
+    <ResponseField name="data.available_balance" type="string">
+      Funds available for immediate transfer.
+    </ResponseField>
+    <ResponseField name="data.ledger_balance" type="string">
+      Book balance including pending debits/credits.
+    </ResponseField>
+    <ResponseField name="data.currency" type="string">
+      The wallet currency (e.g., `NGN`).
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Example Request
+
+```bash
+curl -X GET https://api.payvessel.com/pms/api/external/request/wallet/balance/ \
+  -H "api-key: YOUR_API_KEY" \
+  -H "api-secret: YOUR_SECRET"
+```
+
+## Example Response
+
+```json
+{
+  "status": true,
+  "message": "string",
+  "data": {
+    "available_balance": "1.78",
+    "ledger_balance": "-9390113420548.59",
+    "currency": "NGN"
+  }
+}
+```
