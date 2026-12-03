@@ -1,13 +1,13 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "PayVessel",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#ff6b00",
+    "light": "#ff8533",
+    "dark": "#cc5500"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "https://www.payvessel.com/favicon.ico",
   "navigation": {
     "tabs": [
       {
@@ -18,52 +18,187 @@
             "pages": [
               "index",
               "quickstart",
-              "development"
+              "support"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Use cases",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "use-cases/fintechs",
+              "use-cases/banks-and-ofis",
+              "use-cases/travel-and-hospitality",
+              "use-cases/e-commerce",
+              "use-cases/remittance",
+              "use-cases/telecommunications"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "API Basics",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "api-basics/authentication",
+              "api-basics/environments",
+              "api-basics/webhooks",
+              "api-basics/testing",
+              "api-basics/errors"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Accept Payment",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "accept-payment/one-time-payment",
+              "accept-payment/customer-reserved-account",
+              "accept-payment/invoice",
+              "accept-payment/refunds",
+              "accept-payment/settlement",
+              "accept-payment/payment-links"
+            ]
+          },
+          {
+            "group": "Send Money & Payouts",
+            "pages": [
+              "transfer-payout/single-transfers",
+              "transfer-payout/bulk-transfers"
+            ]
+          },
+          {
+            "group": "Wallets",
+            "pages": [
+              "wallets/create-wallet",
+              "wallets/wallet-balance",
+              "wallets/get-wallets",
+              "wallets/wallet-statement"
+            ]
+          },
+          {
+            "group": "Verify Identities",
+            "pages": [
+              "verification-apis/verifying-your-customers",
+              "verification-apis/bvn-verification",
+              "verification-apis/nin-verification",
+              "verification-apis/liveness-detections",
+              "verification-apis/face-comparison",
+              "verification-apis/credit-score-service",
+              "verification-apis/blacklist-check",
+              "verification-apis/loan-features"
+            ]
+          },
+          {
+            "group": "Bill Payments",
+            "pages": [
+              "bill-payments/get-billers-information",
+              "bill-payments/get-biller-products",
+              "bill-payments/verify-customer",
+              "bill-payments/create-bill-payment",
+              "bill-payments/get-bill-payments-history",
+              "bill-payments/get-bill-payment-details",
+              "bill-payments/requery-payment"
+            ]
+          },
+          {
+            "group": "Cardholders",
+            "pages": [
+              "cardholders/enroll-cardholder",
+              "cardholders/get-cardholders",
+              "cardholders/get-cardholder-by-id"
+            ]
+          },
+          {
+            "group": "Card Issuance",
+            "pages": [
+              "card-issuance/create-card",
+              "card-issuance/get-all-cards",
+              "card-issuance/get-a-card",
+              "card-issuance/fund-card",
+              "card-issuance/withdraw-from-card",
+              "card-issuance/freeze-card",
+              "card-issuance/unfreeze-card",
+              "card-issuance/terminate-card"
+            ]
+          },
+          {
+            "group": "Webhook",
+            "pages": [
+              "api-reference/webhook/overview",
+              "api-reference/webhook/verifying-webhooks",
+              "api-reference/webhook/supported-events"
             ]
           }
+          
         ]
       },
       {
         "tab": "API reference",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Getting Started",
+            "pages": ["api-reference/introduction"]
+          },
+          {
+            "group": "Transactions",
             "pages": [
-              "api-reference/introduction"
+              "api-reference/transactions/initialize-payment",
+              "api-reference/transactions/verify-payment",
+              "api-reference/transactions/list-transactions"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Transfers",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "api-reference/transfers/create-recipient",
+              "api-reference/transfers/initiate-transfer"
             ]
+          },
+          {
+            "group": "Identity Verification",
+            "pages": ["api-reference/verification/bvn-verification"]
+          },
+          {
+            "group": "Wallets",
+            "pages": ["api-reference/wallets/create-wallet"]
+          },
+          {
+            "group": "Virtual Accounts",
+            "pages": [
+              "api-reference/virtual-accounts/create-virtual-account",
+              "api-reference/virtual-accounts/get-virtual-account"
+            ]
+          },
+          {
+            "group": "Card",
+            "pages": [
+              "api-reference/card/charge",
+              "api-reference/card/confirm-status",
+              "api-reference/card/public-key",
+              "api-reference/card/resend-otp",
+              "api-reference/card/resolve-bin",
+              "api-reference/card/simulate-3ds-callback",
+              "api-reference/card/validate-otp",
+              "api-reference/card/validate-phone",
+              "api-reference/card/validate-pin"
+            ]
+          },
+          {
+            "group": "Checkout",
+            "pages": [
+              "api-reference/checkout/confirm-transaction",
+              "api-reference/checkout/initialize-transaction"
+            ]
+          },
+          {
+            "group": "Webhook",
+            "pages": [
+              "api-reference/webhook/overview",
+              "api-reference/webhook/verifying-webhooks",
+              "api-reference/webhook/supported-events"
+            ]
+          },
+          {
+            "group": "Bill Payments",
+            "pages": ["api-reference/endpoint/create"]
+          },
+          {
+            "group": "Card Management",
+            "pages": ["api-reference/endpoint/get"]
           }
         ]
       }
@@ -71,33 +206,33 @@
     "global": {
       "anchors": [
         {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
+          "anchor": "Dashboard",
+          "href": "https://app.payvessel.com",
           "icon": "book-open-cover"
         },
         {
           "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
+          "href": "https://blog.payvessel.com",
           "icon": "newspaper"
         }
       ]
     }
   },
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "https://www.payvessel.com/payvessel-light-logo.png",
+    "dark": "https://www.payvessel.com/payvessel-light-logo.png"
   },
   "navbar": {
     "links": [
       {
         "label": "Support",
-        "href": "mailto:hi@mintlify.com"
+        "href": "mailto:support@payvessel.com"
       }
     ],
     "primary": {
       "type": "button",
       "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
+      "href": "https://app.payvessel.com"
     }
   },
   "contextual": {
@@ -114,9 +249,10 @@
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "facebook": "https://www.facebook.com/payvessel",
+      "x": "https://x.com/payvessel/",
+      "instagram": "https://www.instagram.com/payvessel/",
+      "linkedin": "https://www.linkedin.com/company/payvessel"
     }
   }
 }
